@@ -1,0 +1,16 @@
+name: probe-caller
+
+# Calls the probe in another repository by SHA, as a dpnp-style caller pins dokimi.
+
+on:
+  push:
+    branches:
+      - probe/job-workflow-sha
+
+permissions: {}
+
+jobs:
+  default-ref:
+    permissions:
+      contents: read
+    uses: antonwolfy/dokimi/.github/workflows/probe-called.yml@0aea2df115b9b936df95b4312f77f759cb8b8374
